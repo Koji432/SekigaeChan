@@ -155,6 +155,41 @@ details[open] summary::after {content:"−";}
   .wall {font-size:10px;}
   .sheet-top,.sheet-foot {padding:10px;font-size:11px;}
 }
+#seatCount {margin-left:auto;}
+.sheet-top {gap:clamp(6px,1vw,14px);flex-wrap:wrap;}
+#presentationTools,#btnPresent {display:flex;align-items:center;gap:7px;}
+#btnPresent {padding:5px 9px;border:1px solid #b9bbae;border-radius:4px;background:var(--paper);font-weight:600;}
+#btnPresent:hover {background:#eeeee3;}
+#btnPresent svg {width:16px;height:16px;}
+#btnPresent .contract,.presenting #btnPresent .expand {display:none;}
+.presenting #btnPresent .contract {display:block;}
+@media screen {
+  .presenting {overflow:hidden;}
+  .presenting .masthead,.presenting .heading,.presenting .controls {display:none;}
+  .presenting .page {width:100%;max-width:none;padding:0;}
+  .presenting .workspace {display:block;}
+  .presenting .sheet {display:flex;flex-direction:column;height:100vh;height:100dvh;border:0;box-shadow:none;}
+  .presenting .sheet-top {padding:8px clamp(10px,2vw,30px);}
+  .presenting .sheet-foot {padding:6px clamp(10px,2vw,30px);}
+  .presenting .floor-scroll {flex:1;min-height:0;overflow:auto;}
+  .presenting .floor {display:flex;flex-direction:column;min-height:100%;padding:clamp(8px,2vh,22px) clamp(4px,1.5vw,28px);}
+  .presenting .seat-map {flex:1;}
+  .presenting #classroomGrid {align-self:stretch;grid-auto-rows:auto;gap:clamp(7px,1.5vh,22px) clamp(5px,1.2vw,24px);}
+  .presenting .board {max-width:420px;}
+  .presenting #topDeskArea {margin-bottom:clamp(9px,2vh,24px);}
+  .presenting #bottomDeskArea {margin-top:clamp(9px,2vh,24px);}
+  .presenting .seat {min-height:34px;}
+  .presenting .name-slip {container-type:inline-size;}
+  .presenting .name-slip strong {font-size:clamp(14px,min(18cqi,calc(14vw / var(--cols)),calc(26vh / var(--rows))),48px);}
+  .presenting .name-slip small {font-size:clamp(10px,1.6vh,22px);}
+  .presenting .seat-coordinate {font-size:clamp(16px,3vh,40px);}
+  .presenting .vacancy,.presenting .disabled-seat .seat-coordinate {font-size:clamp(12px,2vh,24px);}
+  .presenting #btnStart {display:flex;align-items:center;justify-content:center;gap:6px;width:auto;padding:5px 10px;min-height:32px;font-size:13px;}
+  .presenting #btnStart svg {width:16px;height:16px;}
+}
+@media screen and (max-width:600px) {
+  .presenting #presentationTools {margin-left:auto;}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after {animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;}
 }
@@ -214,7 +249,18 @@ details[open] summary::after {content:"−";}
     </div>
     <div class="workspace">
       <section class="sheet" aria-label="教室の座席表">
-        <div class="sheet-top"><span id="statusBadge" role="status"></span><span id="seatCount"></span></div>
+        <div class="sheet-top">
+          <span id="statusBadge" role="status"></span><span id="seatCount"></span>
+          <div id="presentationTools" class="no-print">
+            <button id="btnPresent" type="button" aria-pressed="false" aria-controls="classroomGrid">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+                <path class="contract" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>
+              </svg>
+              <span>大きく表示</span>
+            </button>
+          </div>
+        </div>
         <div class="floor-scroll" tabindex="0" aria-label="座席配置">
           <div class="floor">
             <div id="topDeskArea" class="board-area flex">
@@ -939,7 +985,9 @@ details[open] summary::after {content:"−";}
       function renderClassroom(pending = new Set(), reveal = new Set()) {
         renderWallGuides();
         const grid = document.getElementById("classroomGrid");
-        document.querySelector(".floor").style.setProperty("--cols", state.cols);
+        const floor = document.querySelector(".floor");
+        floor.style.setProperty("--cols", state.cols);
+        floor.style.setProperty("--rows", state.rows);
         const shape = state.rows + "-" + state.cols;
         if (grid.dataset.shape !== shape) {
           grid.replaceChildren();
@@ -1651,6 +1699,48 @@ details[open] summary::after {content:"−";}
       /* =========================================================
          15. モーダル開閉＆各種ボタンイベント登録
       ========================================================= */
+      const presentButton = document.getElementById("btnPresent");
+      const startButton = document.getElementById("btnStart");
+      const standardActions = startButton.parentElement;
+      let previousScroll = 0;
+
+      function setPresentation(active) {
+        if (document.body.classList.contains("presenting") === active) return;
+        if (active) previousScroll = window.scrollY;
+        document.body.classList.toggle("presenting", active);
+        presentButton.setAttribute("aria-pressed", String(active));
+        presentButton.querySelector("span").textContent = active ? "元に戻す" : "大きく表示";
+        if (active) {
+          presentButton.before(startButton);
+        } else {
+          standardActions.prepend(startButton);
+          window.scrollTo(0, previousScroll);
+        }
+        presentButton.focus({preventScroll:true});
+      }
+
+      function leavePresentation() {
+        setPresentation(false);
+        if (document.fullscreenElement === document.body) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      presentButton.addEventListener("click", () => {
+        if (document.body.classList.contains("presenting")) {
+          leavePresentation();
+          return;
+        }
+        setPresentation(true);
+        // Embedded browsers can still use the enlarged layout when fullscreen is unavailable.
+        if (document.fullscreenEnabled && !document.fullscreenElement) {
+          document.body.requestFullscreen().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement) setPresentation(false);
+      });
+
       let modalOpener = null;
       function openModal(id) {
         const el = document.getElementById(id);
@@ -1677,7 +1767,9 @@ details[open] summary::after {content:"−";}
       }
       document.addEventListener("keydown", event => {
         const dialog = document.querySelector('[role="dialog"]:not(.hidden)');
-        if (event.key === "Escape" && dialog) closeModal(dialog.id);
+        if (event.key !== "Escape") return;
+        if (dialog) closeModal(dialog.id);
+        else if (document.body.classList.contains("presenting")) leavePresentation();
       });
 
       document.querySelectorAll(".close-modal").forEach(btn => {
