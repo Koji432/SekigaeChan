@@ -3,197 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>クラス席替えアプリ</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 親しみやすい丸ゴシックと視認性の高い日本語フォント -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
-  <!-- Canvas Confetti (確定時の紙吹雪エフェクト) -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
+  <meta name="theme-color" content="#25473a">
+  <title>席替えちゃん | 教室の座席表</title>
+  <style id="utilities">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-right-2{right:-.5rem}.-top-2{top:-.5rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.top-0{top:0}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.ml-3{margin-left:.75rem}.mt-0\.5{margin-top:.125rem}.mt-3{margin-top:.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[340px\]{max-height:340px}.max-h-\[46vh\]{max-height:46vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.min-h-\[140px\]{min-height:140px}.min-h-\[58px\]{min-height:58px}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-y-0{--tw-translate-y:0px}.translate-y-0,.translate-y-3{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-3{--tw-translate-y:0.75rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.content-start{align-content:flex-start}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-4{gap:1rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.break-keep{word-break:keep-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#dce0d2\]{--tw-border-opacity:1;border-color:rgb(220 224 210/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[\#1b4332\]{--tw-bg-opacity:1;background-color:rgb(27 67 50/var(--tw-bg-opacity,1))}.bg-\[\#8c5a2b\]{--tw-bg-opacity:1;background-color:rgb(140 90 43/var(--tw-bg-opacity,1))}.bg-\[\#f4f5ef\]{--tw-bg-opacity:1;background-color:rgb(244 245 239/var(--tw-bg-opacity,1))}.bg-amber-100\/95{background-color:hsla(48,96%,89%,.95)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/80{background-color:rgba(236,253,245,.8)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/80{background-color:rgba(240,249,255,.8)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200\/60{background-color:rgba(226,232,240,.6)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-widest{letter-spacing:.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/80{color:hsla(0,0%,100%,.8)}.underline{text-decoration-line:underline}.placeholder-slate-400::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184/var(--tw-placeholder-opacity,1))}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184/var(--tw-placeholder-opacity,1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-emerald-300{--tw-ring-opacity:1;--tw-ring-color:rgb(110 231 183/var(--tw-ring-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-6:after{content:var(--tw-content);height:1.5rem}.after\:w-6:after{content:var(--tw-content);width:1.5rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:border:after{content:var(--tw-content);border-width:1px}.after\:border-slate-300:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.hover\:bg-emerald-100\/80:hover{background-color:rgba(209,250,229,.8)}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/80:hover{background-color:rgba(248,250,252,.8)}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}.focus\:ring-sky-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(14 165 233/var(--tw-ring-opacity,1))}.active\:cursor-grabbing:active{cursor:grabbing}.peer:checked~.peer-checked\:bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:after\:border-white:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.peer:focus~.peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:gap-2{gap:.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}</style>
   <style>
-    /* 基本フォントと教室の背景スタイル */
-    body {
-      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
-      background-color: #f4f5ef;
-      background-image:
-        radial-gradient(#dcded2 1px, transparent 1px),
-        linear-gradient(to bottom, #f7f8f3 0%, #eef0e6 100%);
-      background-size: 24px 24px, 100% 100%;
-      color: #2c3531;
-      overflow-x: hidden;
-    }
-
-    /* リアルな深緑の黒板スタイル */
-    .blackboard {
-      background:
-        radial-gradient(ellipse at 25% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
-        radial-gradient(circle at 75% 80%, rgba(0, 0, 0, 0.25) 0%, transparent 60%),
-        linear-gradient(165deg, #214e3a 0%, #183c2c 55%, #122f22 100%);
-      border: 10px solid #7c4d25;
-      box-shadow:
-        inset 0 0 28px rgba(0, 0, 0, 0.55),
-        inset 0 2px 4px rgba(255, 255, 255, 0.08),
-        0 10px 24px rgba(34, 42, 38, 0.22),
-        0 0 0 2px #523114;
-      position: relative;
-    }
-
-    /* チョークの拭き跡のような微細な質感 */
-    .blackboard::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 40% 55%, rgba(255, 255, 255, 0.03) 0%, transparent 35%),
-        repeating-linear-gradient(
-          -18deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 2px,
-          transparent 2px,
-          transparent 9px
-        );
-      pointer-events: none;
-    }
-
-    /* 立体的な黒板消しアイコン */
-    .chalk-eraser-3d {
-      width: 56px;
-      height: 25px;
-      position: relative;
-      transform: perspective(120px) rotateX(14deg);
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
-    }
-    .chalk-eraser-3d:hover {
-      transform: perspective(120px) rotateX(14deg) translateY(-1px);
-    }
-    .chalk-eraser-3d:active {
-      transform: perspective(120px) rotateX(14deg) translateY(2px) scale(0.95);
-    }
-    .eraser-top {
-      height: 14px;
-      background: linear-gradient(180deg, #e09f5a 0%, #b87430 65%, #8f541c 100%);
-      border-radius: 5px 5px 2px 2px;
-      border: 1px solid #693b10;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      position: relative;
-    }
-    .eraser-top::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 36%;
-      right: 36%;
-      background: linear-gradient(180deg, #f3e5ab 0%, #d4be7a 100%);
-      border-left: 1px solid rgba(105, 59, 16, 0.4);
-      border-right: 1px solid rgba(105, 59, 16, 0.4);
-    }
-    .eraser-felt {
-      height: 9px;
-      margin: 0 2px;
-      background: repeating-linear-gradient(
-        90deg,
-        #374151 0px,
-        #4b5563 2px,
-        #1f2937 4px
-      );
-      border-radius: 0 0 4px 4px;
-      border-bottom: 2px solid #111827;
-      box-shadow: inset 0 -1px 2px rgba(255, 255, 255, 0.15);
-    }
-
-    /* 木目調の学習机スタイル */
-    .school-desk {
-      background: linear-gradient(145deg, #f3d299 0%, #e5bc77 55%, #d9ab62 100%);
-      border: 2px solid #b5843d;
-      box-shadow:
-        0 4px 0 #9e6f2c,
-        0 6px 12px rgba(65, 45, 15, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, filter 0.15s ease;
-      position: relative;
-    }
-
-    /* 机の上部のペントレー（溝）表現 */
-    .school-desk::after {
-      content: "";
-      position: absolute;
-      top: 5px;
-      left: 14%;
-      right: 14%;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(138, 92, 30, 0.28);
-      pointer-events: none;
-    }
-
-    .school-desk:hover:not(.desk-disabled):not(.desk-shuffling) {
-      transform: translateY(-2px);
-      box-shadow:
-        0 6px 0 #9e6f2c,
-        0 10px 18px rgba(65, 45, 15, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-
-    .school-desk:active:not(.desk-disabled):not(.desk-shuffling) {
-      transform: translateY(2px);
-      box-shadow:
-        0 2px 0 #9e6f2c,
-        0 3px 6px rgba(65, 45, 15, 0.15);
-    }
-
-    /* 空席（使わない席）スタイル */
-    .desk-disabled {
-      background: rgba(226, 230, 219, 0.55);
-      border: 2px dashed #aeb5a4;
-      box-shadow: none;
-      color: #8c9482;
-    }
-    .desk-disabled::after {
-      display: none;
-    }
-
-    /* シャッフル中の発光・揺れアニメーション */
-    @keyframes deskPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-    .desk-shuffling {
-      animation: deskPulse 0.18s infinite ease-in-out;
-      border-color: #f59e0b;
-      box-shadow: 0 4px 0 #b45309, 0 0 14px rgba(245, 158, 11, 0.45);
-    }
-
-    /* 確定時のポップアニメーション */
-    @keyframes popIn {
-      0% { transform: scale(0.82); opacity: 0.6; }
-      65% { transform: scale(1.07); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .desk-revealed {
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    /* 手動入れ替えモード時の選択ハイライト */
-    .desk-swap-selected {
-      outline: 4px solid #ef4444;
-      outline-offset: 2px;
-      transform: translateY(-4px) scale(1.03) !important;
-      z-index: 10;
-    }
-
-    /* 教卓デザイン */
-    .teachers-desk {
-      background: linear-gradient(180deg, #9c6631 0%, #7d4e21 100%);
-      border: 2px solid #593513;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-    }
-
-    /* 設定モード（明るいテーマ）内のドラッグ＆ドロップ関連スタイル */
+:root {
+  --ink:#263f34; --green:#274e40; --muted:#59695c; --rule:#cdcbbd;
+  --paper:#fffef7; --red:#a5402f;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP",serif;
+}
+body {margin:0; color:var(--ink); background:#efeee5; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;}
+button,select,summary {cursor:pointer;}
+button:focus-visible, select:focus-visible, summary:focus-visible, .floor-scroll:focus-visible {outline:3px solid #bc633a; outline-offset:3px;}
+button:disabled, select:disabled {opacity:.58;cursor:wait;}
+.masthead {background:#25473a;color:#f6f4e7;border-bottom:4px solid #bcad8d;}
+.mast-inner,.page {max-width:1260px;margin:auto;width:calc(100% - clamp(28px,8vw,104px));}
+.mast-inner,.brand,nav,nav button,.sheet-top,.sheet-foot,.sheet-foot span,.dimensions,.dimensions label,.setting-field button,.actions button,summary {display:flex;align-items:center;}
+.mast-inner {min-height:66px;justify-content:space-between;gap:12px;}
+.brand {gap:12px;font:700 23px var(--serif);letter-spacing:.07em;white-space:nowrap;}
+.brand-seal {font:700 22px/1 var(--serif);padding:3px 4px 4px;border:2px solid #eee9d7;border-radius:2px 4px 2px 3px;transform:rotate(-5deg);}
+nav {gap:14px;}
+nav button {font-size:13px;gap:7px;padding:7px 4px;min-height:40px;}
+nav button:hover {color:#ffe2a4;}
+#rosterCountBtn {font:13px Georgia,serif;border:1px solid #91a599;padding:2px 5px;border-radius:3px;}
+[data-icon] svg {width:18px;height:18px;display:block;}
+.page {padding:34px 0 52px;}
+.heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px;}
+h1 {font:700 clamp(33px,3.6vw,51px)/1.34 var(--serif);letter-spacing:.035em;}
+h1 span {position:relative;isolation:isolate;}
+h1 span::after {content:"";position:absolute;z-index:-1;bottom:0;left:-1%;width:103%;height:6px;background:#cb9a64;clip-path:polygon(0 50%,75% 3%,100% 22%,98% 68%,21% 95%,1% 84%);}
+#sheetDate {font:14px var(--serif);color:var(--muted);white-space:nowrap;}
+.workspace {display:grid;grid-template-columns:minmax(0,1fr) 249px;align-items:start;gap:clamp(18px,2.4vw,36px);}
+.sheet {min-width:0;background:var(--paper);border:1px solid var(--rule);box-shadow:2px 3px 0 -1px #faf9ef,2px 3px 0 #c9c7ba,0 6px 18px #4548370b;}
+.sheet-top,.sheet-foot {justify-content:space-between;padding:12px clamp(14px,2vw,28px);font-size:12px;letter-spacing:.04em;}
+.sheet-top {border-bottom:1px solid var(--rule);background:#fbfaf2;}
+#statusBadge {display:flex;align-items:center;gap:8px;font-weight:700;}
+#statusBadge::before {content:"";width:8px;height:8px;border-radius:50%;background:#55745c;}
+#statusBadge[data-phase="short"] {color:var(--red);}
+#statusBadge[data-phase="short"]::before {background:var(--red);}
+#statusBadge[data-phase="drawing"]::before {background:#a87c37;}
+#seatCount,.sheet-foot {color:var(--muted);font-variant-numeric:tabular-nums;}
+.floor-scroll {overflow-x:auto;background-image:linear-gradient(#8a967711 1px,transparent 1px),linear-gradient(90deg,#8a967711 1px,transparent 1px);background-size:18px 18px;}
+.floor {padding:22px 12px 24px;min-width:calc(var(--cols,6) * 48px + 48px);}
+.board-area {justify-content:center;}
+#topDeskArea {margin-bottom:27px;}
+#bottomDeskArea {margin-top:27px;}
+.board {width:38%;min-width:130px;max-width:270px;height:30px;text-align:center;position:relative;background:#355747;color:#fffbee;border:1px solid #344b3a;border-bottom:4px solid #b58d66;box-shadow:0 2px 1px #503d2929;font:600 12px/25px var(--serif);letter-spacing:.2em;}
+.board::after {content:"";position:absolute;bottom:1px;right:29px;background:#eee9ce;width:12px;height:2px;transform:rotate(-4deg);}
+.eraser {position:absolute;right:0;bottom:-4px;width:32px;height:30px;}
+.eraser::after {content:"";position:absolute;right:6px;bottom:4px;width:17px;height:6px;background:#c79a67;border-bottom:3px solid #52545a;border-radius:2px 2px 0 0;}
+.seat-map {display:grid;grid-template-columns:22px minmax(0,1fr) 22px;gap:10px;align-items:center;}
+.wall {writing-mode:vertical-rl;justify-self:center;display:flex;align-items:center;gap:8px;font:600 12px var(--serif);letter-spacing:.18em;color:#556b60;}
+.wall::before,.wall::after {content:"";height:23px;width:1px;background:#bbc4b6;}
+#classroomGrid {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px clamp(7px,1.35vw,22px);}
+.seat {position:relative;isolation:isolate;min-width:0;min-height:49px;padding:4px 2px;display:grid;place-items:center;transition:transform .16s;}
+.seat::before,.seat::after {content:"";position:absolute;z-index:-1;pointer-events:none;}
+.seat::before {inset:0;border:1px solid #b5966d;border-radius:5px;background:linear-gradient(98deg,#f3dfbb,#edd4aa);box-shadow:0 2px 0 #b29876;}
+.seat::after {bottom:-5px;height:3px;width:48%;background:#b49b77;border-radius:0 0 3px 3px;}
+.seat:enabled:hover {transform:translateY(-2px);}
+.seat:disabled {opacity:1;cursor:default;}
+.seat.disabled-seat::before {border:1px dashed #a5aa9b;background:#f5f4ec;box-shadow:none;}
+.disabled-seat::after {display:none;}
+.seat.desk-swap-selected {outline:2px solid var(--red);outline-offset:3px;}
+.seat-coordinate {font:italic 16px/1.1 Georgia,serif;color:#69573f;letter-spacing:.05em;}
+.disabled-seat .seat-coordinate,.vacancy {font-size:11px;font-style:normal;color:#646b60;}
+.name-slip {background:#fffdf1;color:#293d34;width:93%;padding:2px 2px 4px;box-shadow:0 1px 2px #57453039;display:grid;align-content:center;gap:2px;overflow-wrap:anywhere;transform-origin:20% 80%;}
+.name-slip small {font:11px/1 Georgia,serif;color:#685943;}
+.name-slip strong {font-size:clamp(12px,1.2vw,17px);line-height:1.27;}
+.pending-slip {display:block;width:66%;height:18px;background:#fcf6db;box-shadow:0 1px 2px #5f513629;animation:deal .38s backwards;animation-delay:var(--delay);}
+.seat.revealing .name-slip,.seat.revealing .vacancy {animation:deal .37s cubic-bezier(.18,.72,.22,1) both;}
+@keyframes deal {from {opacity:0;transform:translate(2px,-10px) rotate(-5deg);}to {opacity:1;transform:translate(0,0) rotate(0);}}
+.sheet-foot {justify-content:flex-start;gap:16px;border-top:1px solid var(--rule);font-size:11px;}
+.sheet-foot span {gap:6px;}
+#planSize {margin-left:auto;}
+.key-used,.key-off {width:14px;height:9px;border:1px solid #b5966d;border-radius:2px;background:#eed9b5;}
+.key-off {background:#f5f4ec;border:1px dashed #92998a;}
+.controls {border-top:3px solid var(--green);padding:0 2px;}
+summary {gap:9px;list-style:none;padding:15px 0;border-bottom:1px solid var(--rule);font:700 21px var(--serif);}
+summary::-webkit-details-marker {display:none;}
+summary::after {content:"＋";margin-left:auto;font:16px sans-serif;}
+details[open] summary::after {content:"−";}
+.fields {display:grid;gap:17px;padding:18px 0;}
+.fields legend,.setting-field {font-size:13px;font-weight:700;}
+.dimensions {gap:8px;margin-top:8px;}
+.dimensions label {flex:1;gap:6px;font-size:12px;}
+.controls select,.setting-field button,.result-tools button,#btnSwapMode {border:1px solid #b9bbae;border-radius:4px;background:#fbfaf2;color:var(--ink);font-size:14px;font-weight:500;padding:8px;min-height:38px;}
+.dimensions select {flex:1;min-width:0;}
+.setting-field {display:grid;gap:7px;}
+.setting-field button {gap:9px;text-align:left;}
+.setting-field button i:last-child {margin-left:auto;color:var(--muted);}
+.actions {border-top:1px solid var(--rule);padding-top:16px;}
+.actions button {gap:8px;justify-content:center;}
+.actions [hidden] {display:none;}
+#btnStart {background:var(--green);color:#fffdf0;width:100%;font-weight:700;letter-spacing:.06em;border-radius:4px;min-height:47px;box-shadow:0 2px 0 #172f25;}
+#btnStart:hover:enabled {background:#365e4d;}
+#guideBannerText,#swapHintText {font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0;}
+#btnResetSeats {color:#586457;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;}
+#postActionBar {margin:12px 0;}
+#btnSwapMode {width:100%;}
+#btnSwapMode[aria-pressed="true"] {border-color:var(--red);color:var(--red);}
+.result-tools {display:flex;gap:7px;margin-top:8px;}
+.result-tools button {flex:1;}
+[id^="modal"] > div {border-radius:7px;}
+[id^="modal"] h2 {font-family:var(--serif);}
+[id^="modal"] > div > div:first-child {background:var(--green);color:var(--paper);}
+#modalSettingMode > div > div:first-child :is(h2,p,button) {color:var(--paper);}
+[id^="modal"] .bg-emerald-600 {background:var(--green);}
+[id^="modal"] .bg-sky-50 {background:#f2f2e8;color:var(--ink);border-color:var(--rule);}
+#modalHelp h3 {font-family:var(--serif);font-size:16px;}
+#modalHelp .space-y-3\.5 > div {background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 0 15px;}
+#toastInner {border-radius:4px;font-weight:500;}
+@media(max-width:600px) {
+  #modalRoster > div > div:last-child {align-items:stretch;flex-direction:column;}
+  #modalRoster > div > div:last-child > div {justify-content:flex-end;}
+}
+[id^="modal"] button {border-radius:4px;}
+[id^="modal"]:not(.hidden) > div {animation:open-sheet .2s ease-out;}
+@keyframes open-sheet {from {opacity:0;transform:translateY(7px);}to {opacity:1;transform:none;}}
+@media(max-width:850px){
+  .workspace {grid-template-columns: minmax(0,1fr);}
+  .controls {grid-row:1;}
+  .fields {grid-template-columns:1fr 1fr 1fr;align-items:start;}
+  .actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  #btnStart {width:auto;padding:0 20px;}
+  #guideBannerText {flex:1;min-width:140px;}
+  #postActionBar {width:100%;}
+}
+@media(max-width:600px){
+  .mast-inner {min-height:53px;}
+  .brand {font-size:18px;gap:7px;}
+  .brand-seal {font-size:16px;}
+  nav {gap:5px;}
+  nav button {font-size:12px;gap:4px;padding:6px;}
+  nav button:not(.roster-link) span,#rosterCountBtn {display:none;}
+  .page {padding-top:22px;}
+  .heading {margin-bottom:16px;}
+  h1 {font-size:30px;}
+  #sheetDate {font-size:11px;}
+  .fields {grid-template-columns:1fr 1fr;}
+  .fields .setting-field:last-child {grid-column:1/-1;}
+  summary {padding:9px 0;font-size:17px;}
+  .actions {padding-top:10px;gap:8px;border:0;}
+  #btnStart {font-size:14px;min-height:41px;}
+  #guideBannerText {font-size:11px;margin:0;}
+  #btnResetSeats {margin-left:auto;}
+  .floor {padding:18px 4px;}
+  .seat-map {grid-template-columns:13px minmax(0,1fr) 13px;gap:3px;}
+  #classroomGrid {gap:15px 5px;}
+  .seat {min-height:42px;}
+  .seat-coordinate {font-size:14px;}
+  .wall {font-size:10px;}
+  .sheet-top,.sheet-foot {padding:10px;font-size:11px;}
+}
+#seatCount {margin-left:auto;}
+.sheet-top {gap:clamp(6px,1vw,14px);flex-wrap:wrap;}
+#presentationTools,#btnPresent {display:flex;align-items:center;gap:7px;}
+#btnPresent {padding:5px 9px;border:1px solid #b9bbae;border-radius:4px;background:var(--paper);font-weight:600;}
+#btnPresent:hover {background:#eeeee3;}
+#btnPresent svg {width:16px;height:16px;}
+#btnPresent .contract,.presenting #btnPresent .expand {display:none;}
+.presenting #btnPresent .contract {display:block;}
+@media screen {
+  .presenting {overflow:hidden;}
+  .presenting .masthead,.presenting .heading,.presenting .controls {display:none;}
+  .presenting .page {width:100%;max-width:none;padding:0;}
+  .presenting .workspace {display:block;}
+  .presenting .sheet {display:flex;flex-direction:column;height:100vh;height:100dvh;border:0;box-shadow:none;}
+  .presenting .sheet-top {padding:8px clamp(10px,2vw,30px);}
+  .presenting .sheet-foot {padding:6px clamp(10px,2vw,30px);}
+  .presenting .floor-scroll {flex:1;min-height:0;overflow:auto;}
+  .presenting .floor {display:flex;flex-direction:column;min-height:100%;padding:clamp(8px,2vh,22px) clamp(4px,1.5vw,28px);}
+  .presenting .seat-map {flex:1;}
+  .presenting #classroomGrid {align-self:stretch;grid-auto-rows:auto;gap:clamp(7px,1.5vh,22px) clamp(5px,1.2vw,24px);}
+  .presenting .board {max-width:420px;}
+  .presenting #topDeskArea {margin-bottom:clamp(9px,2vh,24px);}
+  .presenting #bottomDeskArea {margin-top:clamp(9px,2vh,24px);}
+  .presenting .seat {min-height:34px;}
+  .presenting .name-slip {container-type:inline-size;}
+  .presenting .name-slip strong {font-size:clamp(14px,min(18cqi,calc(14vw / var(--cols)),calc(26vh / var(--rows))),48px);}
+  .presenting .name-slip small {font-size:clamp(10px,1.6vh,22px);}
+  .presenting .seat-coordinate {font-size:clamp(16px,3vh,40px);}
+  .presenting .vacancy,.presenting .disabled-seat .seat-coordinate {font-size:clamp(12px,2vh,24px);}
+  .presenting #btnStart {display:flex;align-items:center;justify-content:center;gap:6px;width:auto;padding:5px 10px;min-height:32px;font-size:13px;}
+  .presenting #btnStart svg {width:16px;height:16px;}
+}
+@media screen and (max-width:600px) {
+  .presenting #presentationTools {margin-left:auto;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;}
+}
+@media print {
+  @page {size:landscape;margin:10mm;}
+  * {print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .no-print,[id^="modal"],#toastNotification {display:none!important;}
+  body,.sheet,.floor-scroll {background:white;}
+  .page {width:100%;max-width:none;padding:0;}
+  .workspace {display:block;}
+  .heading {margin-bottom:8px;}
+  h1 {font-size:23px;}
+  .sheet {box-shadow:none;break-inside:avoid;}
+  .floor {min-width:0;padding:8px;}
+  .floor-scroll {overflow:visible;}
+  #classroomGrid {gap:8px 12px;}
+  .seat {min-height:36px;}
+  .name-slip strong {font-size:13px;}
+  #topDeskArea {margin-bottom:10px;}
+  #bottomDeskArea {margin-top:10px;}
+}
     .dnd-seat-slot {
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -212,283 +229,94 @@
       user-select: none;
     }
 
-    /* カスタムスクロールバー */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e8eae1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #b5bca9;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #969f88;
-    }
-
-    /* 印刷用スタイル */
-    @media print {
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-container {
-        max-width: 100% !important;
-        width: 100% !important;
-        box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .blackboard {
-        background: #1b4332 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        border-width: 4px !important;
-        padding: 10px !important;
-      }
-      .school-desk {
-        background: #fdf6e7 !important;
-        border: 1.5px solid #8c6229 !important;
-        box-shadow: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        page-break-inside: avoid;
-      }
-      .desk-disabled {
-        background: #f5f5f5 !important;
-        border: 1px dashed #cccccc !important;
-      }
-    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- メインコンテナ -->
-  <div class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col print-container">
-
-    <!-- 黒板風ヘッダー（タイトルと黒板消しを中心としたすっきりした黒板デザイン） -->
-    <header class="blackboard rounded-2xl p-4 sm:p-6 text-white mb-5 select-none">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 relative z-10">
-        <!-- 左側：黒板アイコン・タイトル・状態バッジ -->
-        <div class="flex items-center gap-3 sm:gap-4">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8" />
-              <path d="M12 17v4" />
-              <path d="M7 8h4" />
-              <path d="M7 12h8" />
-            </svg>
+<body>
+  <header class="masthead no-print">
+    <div class="mast-inner">
+      <div class="brand"><span class="brand-seal" aria-hidden="true">席</span>席替えちゃん</div>
+      <nav aria-label="ツール">
+        <button id="btnRoster" class="roster-link"><i data-icon="book"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4Zm0 12h15M8 4v12"/></svg></i>生徒名簿<span id="rosterCountBtn">32</span></button>
+        <button id="btnSound" aria-label="効果音" aria-pressed="true" title="効果音"><i id="iconSoundOn" data-icon="sound"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-5 4H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></i><i id="iconSoundOff" data-icon="mute" class="hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-5 4H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></svg></i><span id="soundLabel">効果音あり</span></button>
+        <button id="btnHelp" title="使い方" aria-label="使い方"><i data-icon="help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 2c-1.4 1-1.8 1.4-1.8 2.5m0 3v.2"/></svg></i><span>使い方</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <div class="heading">
+      <h1>教室の<span>座席表</span></h1>
+      <time id="sheetDate"></time>
+    </div>
+    <div class="workspace">
+      <section class="sheet" aria-label="教室の座席表">
+        <div class="sheet-top">
+          <span id="statusBadge" role="status"></span><span id="seatCount"></span>
+          <div id="presentationTools" class="no-print">
+            <button id="btnPresent" type="button" aria-pressed="false" aria-controls="classroomGrid">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+                <path class="contract" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>
+              </svg>
+              <span>大きく表示</span>
+            </button>
           </div>
-          <div>
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-white drop-shadow-sm">
-                クラス席替えアプリ
-              </h1>
-              <span id="statusBadge" class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
-                準備OK（32名 / 36席）
-              </span>
+        </div>
+        <div class="floor-scroll" tabindex="0" aria-label="座席配置">
+          <div class="floor">
+            <div id="topDeskArea" class="board-area flex">
+              <div id="teacherBoard" class="board"><span>黒板・教卓</span><button id="chalkEraserTrigger" class="eraser no-print" aria-label="黒板消し"></button></div>
             </div>
+            <div class="seat-map">
+              <span id="leftWallGuide" class="wall"></span>
+              <div id="classroomGrid"></div>
+              <span id="rightWallGuide" class="wall"></span>
+            </div>
+            <div id="bottomDeskArea" class="board-area hidden"></div>
           </div>
         </div>
-
-        <!-- 右側：ツールボタン -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 no-print">
-          <button id="btnRoster" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 text-white font-bold text-sm flex items-center gap-1.5 border border-white/25 transition cursor-pointer">
-            <svg class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-            <span>生徒名簿（表形式・<span id="rosterCountBtn">32</span>名）</span>
-          </button>
-
-          <button id="btnSound" type="button" title="効果音のオン/オフ" class="px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center gap-1.5 border border-white/25 transition cursor-pointer">
-            <svg id="iconSoundOn" class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            <svg id="iconSoundOff" class="w-4 h-4 text-rose-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-            <span class="hidden sm:inline" id="soundLabel">効果音ON</span>
-          </button>
-
-          <button id="btnHelp" type="button" class="px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center gap-1 border border-white/25 transition cursor-pointer" title="使い方ヘルプ">
-            <svg class="w-4 h-4 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span class="hidden sm:inline">使い方</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 黒板下部のチョーク置き場＆立体黒板消し（5回タップトリガー） -->
-      <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between gap-3 text-xs text-emerald-100/85 relative z-10">
-        <p id="guideBannerText" class="truncate">
-          💡 待機中に机をクリックすると「使用席」と「空席」を切り替えられます。準備ができたら「席替えスタート！」を押そう！
-        </p>
-
-        <!-- 黒板右下のチョーク＆立体黒板消し -->
-        <div class="flex items-end gap-3 shrink-0 no-print">
-          <div class="hidden sm:flex items-center gap-1.5 pb-0.5 pointer-events-none">
-            <span class="w-6 h-1.5 rounded-full bg-white/95 shadow-sm transform -rotate-2"></span>
-            <span class="w-5 h-1.5 rounded-full bg-rose-300/95 shadow-sm transform rotate-3"></span>
-            <span class="w-5 h-1.5 rounded-full bg-amber-200/95 shadow-sm"></span>
+        <div class="sheet-foot"><span><i class="key-used"></i>使用席</span><span><i class="key-off"></i>使わない席</span><span id="planSize"></span></div>
+      </section>
+      <aside class="controls no-print">
+        <details id="layoutSettings" open>
+          <summary><i data-icon="sliders"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7m4 0h7M3 17h11m4 0h3"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg></i>教室の設定</summary>
+          <div class="fields">
+            <fieldset><legend>机の並び</legend>
+              <div class="dimensions"><label>横<select id="selectCols"><option value="4">4列</option> <option value="5">5列</option> <option value="6" selected>6列</option> <option value="7">7列</option> <option value="8">8列</option></select></label><span aria-hidden="true">×</span><label>縦<select id="selectRows"><option value="4">4行</option> <option value="5">5行</option> <option value="6" selected>6行</option> <option value="7">7行</option> <option value="8">8行</option></select></label></div>
+            </fieldset>
+            <div class="setting-field"><span>教室の向き</span>
+              <button id="btnBoardPos"><i data-icon="board"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8m-4-4v4"/></svg></i><span id="boardPosLabel">教卓は上</span><i data-icon="vertical"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4m-3 3 3-3 3 3m5-3v16m-3-3 3 3 3-3"/></svg></i></button>
+              <button id="btnSwapSides"><i data-icon="window"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></i><span id="sideSwapBtnLabel">窓は右側</span><i data-icon="horizontal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></i></button>
+            </div>
+            <label class="setting-field" for="selectReveal">発表のしかた
+              <select id="selectReveal"><option value="all">一斉に発表</option><option value="sequential">一席ずつ発表</option></select>
+            </label>
           </div>
-
-          <!-- 立体的な黒板消しボタン -->
-          <button id="chalkEraserTrigger" type="button" aria-label="黒板消し" class="chalk-eraser-3d cursor-pointer focus:outline-none">
-            <div class="eraser-top"></div>
-            <div class="eraser-felt"></div>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- コントロールパネル（レイアウト設定・左右入れ替え・実行ボタン） -->
-    <section class="bg-white/95 backdrop-blur rounded-2xl p-3.5 sm:p-4 shadow-sm border border-[#dce0d2] mb-5 no-print">
-      <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3.5">
-
-        <!-- 左側：教室レイアウト＆向き設定 -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <!-- 列（横） -->
-          <div class="flex items-center gap-1.5 bg-[#f4f5ef] px-3 py-1.5 rounded-xl border border-[#dce0d2]">
-            <label for="selectCols" class="text-xs sm:text-sm font-bold text-slate-600">横(列):</label>
-            <select id="selectCols" class="bg-white font-bold text-sm text-slate-800 rounded-lg px-2 py-1 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer">
-              <option value="4">4列</option>
-              <option value="5">5列</option>
-              <option value="6" selected>6列</option>
-              <option value="7">7列</option>
-              <option value="8">8列</option>
-            </select>
+        </details>
+        <div class="actions">
+          <button id="btnStart"><i data-icon="shuffle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 6 12 11 12h4m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m3-5c1-2 2-3 4-3h4m-4-4 4 4-4 4"/></svg></i><span id="btnStartText">席替えを始める</span></button>
+          <p id="guideBannerText"></p>
+          <div id="postActionBar" class="hidden">
+            <button id="btnSwapMode"><i data-icon="horizontal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></i><span id="swapModeLabel">手動で席を入れ替え</span></button>
+            <span id="swapHintText" class="hidden"></span>
+            <div class="result-tools"><button id="btnCopyText"><i data-icon="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg></i>コピー</button><button id="btnPrint"><i data-icon="print"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg></i>印刷</button></div>
           </div>
-
-          <!-- 行（縦） -->
-          <div class="flex items-center gap-1.5 bg-[#f4f5ef] px-3 py-1.5 rounded-xl border border-[#dce0d2]">
-            <label for="selectRows" class="text-xs sm:text-sm font-bold text-slate-600">縦(行):</label>
-            <select id="selectRows" class="bg-white font-bold text-sm text-slate-800 rounded-lg px-2 py-1 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer">
-              <option value="4">4行</option>
-              <option value="5">5行</option>
-              <option value="6" selected>6行</option>
-              <option value="7">7行</option>
-              <option value="8">8行</option>
-            </select>
-          </div>
-
-          <!-- 教卓（黒板）位置 -->
-          <button id="btnBoardPos" type="button" class="bg-[#f4f5ef] hover:bg-[#e9ece0] px-3 py-2 rounded-xl border border-[#dce0d2] text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/></svg>
-            <span id="boardPosLabel">教卓：上（前）</span>
-          </button>
-
-          <!-- 窓側 ⇄ 廊下側 左右入れ替えボタン -->
-          <button id="btnSwapSides" type="button" class="bg-sky-50 hover:bg-sky-100 px-3 py-2 rounded-xl border border-sky-200 text-xs sm:text-sm font-bold text-sky-900 flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 2l4 4-4 4"/><path d="M3 6h18"/><path d="M7 22l-4-4 4-4"/><path d="M21 18H3"/></svg>
-            <span id="sideSwapBtnLabel">廊下 ◀｜▶ 窓（入替）</span>
-          </button>
-
-          <!-- 発表演出モード -->
-          <div class="flex items-center gap-1.5 bg-[#f4f5ef] px-3 py-1.5 rounded-xl border border-[#dce0d2]">
-            <label for="selectReveal" class="text-xs sm:text-sm font-bold text-slate-600">演出:</label>
-            <select id="selectReveal" class="bg-white font-bold text-xs sm:text-sm text-slate-800 rounded-lg px-2 py-1 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer">
-              <option value="all">一斉ドラムロール</option>
-              <option value="sequential">一席づつ発表</option>
-            </select>
-          </div>
+          <button id="btnResetSeats">座席表をクリア</button>
         </div>
-
-        <!-- 右側：メインアクションボタン -->
-        <div class="flex flex-wrap items-center gap-2.5 justify-end">
-          <button id="btnResetSeats" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 transition cursor-pointer">
-            座席クリア
-          </button>
-
-          <button id="btnStart" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] text-white font-black text-base sm:text-lg shadow-md shadow-emerald-600/25 flex items-center gap-2 transition cursor-pointer">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span id="btnStartText">席替えスタート！</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 確定後のサブツールバー（入れ替え・コピー・印刷） -->
-      <div id="postActionBar" class="hidden mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button id="btnSwapMode" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
-            <span id="swapModeLabel">手動で席を入れ替え</span>
-          </button>
-          <span id="swapHintText" class="text-xs font-bold text-rose-600 hidden">
-            ※ 入れ替えたい1つ目の机をクリックしてください
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="btnCopyText" type="button" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>結果をコピー</span>
-          </button>
-
-          <button id="btnPrint" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>印刷</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 教室フロア（教卓・左右の窓側/廊下側ガイド・座席グリッド） -->
-    <main class="flex-1 flex flex-col justify-center bg-white/70 rounded-3xl p-3.5 sm:p-6 border-2 border-[#d8ddd0] shadow-inner">
-
-      <!-- 上部教卓エリア -->
-      <div id="topDeskArea" class="flex flex-col items-center mb-4">
-        <div class="teachers-desk px-10 sm:px-16 py-2.5 rounded-xl text-amber-50 font-black tracking-widest text-sm sm:text-base flex items-center gap-2">
-          <span>教 卓（黒板側）</span>
-        </div>
-      </div>
-
-      <!-- 教室本体（左ガイド ＋ 座席グリッド ＋ 右ガイド） -->
-      <div class="flex items-stretch gap-2 sm:gap-3.5 w-full">
-        <!-- 左壁ガイド（廊下側 or 窓側） -->
-        <div id="leftWallGuide" class="w-7 sm:w-10 rounded-2xl flex flex-col items-center justify-center py-4 px-1 border transition-colors select-none shrink-0 bg-amber-50/95 border-amber-200 text-amber-800">
-          <!-- JSで動的更新 -->
-        </div>
-
-        <!-- 座席グリッドコンテナ -->
-        <div id="classroomGrid" class="grid gap-2 sm:gap-3.5 flex-1">
-          <!-- JSで座席カードを動的に生成 -->
-        </div>
-
-        <!-- 右壁ガイド（窓側 or 廊下側） -->
-        <div id="rightWallGuide" class="w-7 sm:w-10 rounded-2xl flex flex-col items-center justify-center py-4 px-1 border transition-colors select-none shrink-0 bg-sky-50/95 border-sky-200 text-sky-800">
-          <!-- JSで動的更新 -->
-        </div>
-      </div>
-
-      <!-- 下部教卓エリア（教卓：下 選択時に表示） -->
-      <div id="bottomDeskArea" class="hidden flex-col items-center mt-4">
-        <div class="teachers-desk px-10 sm:px-16 py-2.5 rounded-xl text-amber-50 font-black tracking-widest text-sm sm:text-base flex items-center gap-2">
-          <span>教 卓（黒板側）</span>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- フッター -->
-    <footer class="mt-4 text-center text-xs text-slate-500 no-print">
-      クラス席替えアプリ
-    </footer>
-  </div>
-
+      </aside>
+    </div>
+  </main>
   <!-- =========================================================
        モーダル1：表形式の生徒名簿管理モーダル
   ========================================================== -->
-  <div id="modalRoster" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden items-center justify-center p-2.5 sm:p-4">
+  <div role="dialog" aria-modal="true" aria-label="生徒名簿" id="modalRoster" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden items-center justify-center p-2.5 sm:p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <!-- ヘッダー -->
       <div class="bg-[#1b4332] text-white px-5 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-          <h2 class="text-lg font-black">生徒名簿の管理（表形式）</h2>
+          <h2 class="text-lg font-black">生徒名簿</h2>
         </div>
-        <button type="button" class="close-modal text-white/80 hover:text-white p-1 rounded-lg cursor-pointer" data-target="modalRoster">
+        <button type="button" aria-label="閉じる" class="close-modal text-white/80 hover:text-white p-1 rounded-lg cursor-pointer" data-target="modalRoster">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -510,12 +338,12 @@
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnAddStudentRow" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span>＋ 生徒を追加</span>
+              <span>生徒を追加</span>
             </button>
 
             <button id="btnToggleBulkPaste" type="button" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-              <span>一括入力補助（貼り付け）</span>
+              <span>名簿を貼り付け</span>
             </button>
           </div>
 
@@ -528,7 +356,7 @@
         <div id="bulkPastePanel" class="hidden bg-sky-50/80 border border-sky-200 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <p class="text-xs sm:text-sm font-bold text-sky-950">
-              📋 Excelや名簿テキストからコピーしたリストを貼り付けて表に反映できます
+              Excelや名簿テキストからコピーしたリストを貼り付けて表に反映できます
             </p>
             <button id="btnCloseBulkPaste" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">閉じる</button>
           </div>
@@ -583,31 +411,31 @@
   <!-- =========================================================
        モーダル2：使い方ヘルプモーダル
   ========================================================== -->
-  <div id="modalHelp" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden items-center justify-center p-3 sm:p-4">
+  <div role="dialog" aria-modal="true" aria-label="使い方" id="modalHelp" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#1b4332] text-white px-5 py-4 flex items-center justify-between">
         <h2 class="text-lg font-black flex items-center gap-2">
-          <span>📖 クラス席替えアプリの使い方</span>
+          <span>席替えちゃんの使い方</span>
         </h2>
-        <button type="button" class="close-modal text-white/80 hover:text-white p-1 rounded-lg cursor-pointer" data-target="modalHelp">
+        <button type="button" aria-label="閉じる" class="close-modal text-white/80 hover:text-white p-1 rounded-lg cursor-pointer" data-target="modalHelp">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div class="p-5 overflow-y-auto space-y-3.5 text-sm text-slate-700 leading-relaxed">
         <div class="p-3.5 rounded-xl bg-[#f4f5ef] border border-[#dce0d2]">
-          <h3 class="font-black text-emerald-900 mb-1">1. 教室の向きと机の数を合わせる</h3>
-          <p>「横(列)」「縦(行)」で机の数を変更でき、「教卓：上 / 下」や「廊下 ◀｜▶ 窓（入替）」ボタンで実際の教室の向きと左右をそのまま再現できます。待機中に机をクリックすると「使用席」と「空席」を切り替えられます。</p>
+          <h3 class="font-black text-emerald-900 mb-1">1. 教室に合わせる</h3>
+          <p>「教室の設定」で列数と行数、教卓と窓の位置を選びます。使わない机は座席表で押すと空席になり、もう一度押すと元に戻ります。</p>
         </div>
 
         <div class="p-3.5 rounded-xl bg-[#f4f5ef] border border-[#dce0d2]">
-          <h3 class="font-black text-emerald-900 mb-1">2. 表形式で生徒名簿を編集する</h3>
-          <p>「生徒名簿（表形式）」から出席番号と氏名を直接入力・追加できます。Excelやテキストのリストをコピーして一括貼り付けすることも可能です。</p>
+          <h3 class="font-black text-emerald-900 mb-1">2. 名簿を用意する</h3>
+          <p>「生徒名簿」から出席番号と氏名を直接入力・追加できます。Excelやテキストのリストをコピーして一括貼り付けすることも可能です。</p>
         </div>
 
         <div class="p-3.5 rounded-xl bg-[#f4f5ef] border border-[#dce0d2]">
-          <h3 class="font-black text-emerald-900 mb-1">3. 席替えスタート＆微調整・印刷</h3>
-          <p>「席替えスタート！」を押すとドラムロール演出（一斉ドラムロール／一席づつ発表）のあと新しい座席が決まります。確定後は「手動で席を入れ替え」「結果をコピー」「印刷」が使えます。</p>
+          <h3 class="font-black text-emerald-900 mb-1">3. 席を決める</h3>
+          <p>「席替えを始める」を押すと、新しい席に名札が並びます。決まった席は手動で入れ替えられます。座席表のコピーと印刷もできます。</p>
         </div>
       </div>
 
@@ -623,20 +451,20 @@
        モーダル3：設定モード（明るく見やすいクリーンなデザイン）
        ※ ドラッグ＆ドロップによる理想の指定席配置マップのみに整理
   ========================================================== -->
-  <div id="modalSettingMode" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-4">
+  <div role="dialog" aria-modal="true" aria-label="指定席の設定" id="modalSettingMode" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white text-slate-800 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <!-- ヘッダー（明るく爽やかなデザイン） -->
-      <div class="bg-gradient-to-r from-emerald-50 via-white to-sky-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div class="bg-[#f4f5ef] px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
           <div>
-            <h2 class="text-lg sm:text-xl font-black text-slate-900">設定モード</h2>
-            <p class="text-xs text-slate-500">理想の席配置（指定席配置マップ）</p>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">指定席の設定</h2>
+            <p class="text-xs text-slate-500">生徒ごとに席を決めておけます。</p>
           </div>
         </div>
-        <button id="btnCloseSettingMode" type="button" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition cursor-pointer">
+        <button id="btnCloseSettingMode" aria-label="閉じる" type="button" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition cursor-pointer">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -659,7 +487,7 @@
         <!-- 警告アラートエリア -->
         <div id="settingWarningBox" class="hidden bg-rose-50 border border-rose-300 text-rose-800 rounded-xl p-3.5 text-xs sm:text-sm space-y-1">
           <p class="font-black text-rose-700 flex items-center gap-1.5">
-            <span>⚠️ 設定内容の確認が必要です：</span>
+            <span>指定席の設定を確認してください</span>
           </p>
           <ul id="settingWarningList" class="list-disc list-inside space-y-0.5 text-rose-700"></ul>
         </div>
@@ -738,7 +566,7 @@
   </div>
 
   <!-- トースト通知 -->
-  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+  <div id="toastNotification" role="status" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
     <div id="toastInner" class="bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2 border border-slate-700">
       <span id="toastMessage">メッセージ</span>
     </div>
@@ -1003,36 +831,10 @@
          6. 窓側・廊下側の左右表示更新
       ========================================================= */
       function renderWallGuides() {
-        const leftEl = document.getElementById("leftWallGuide");
-        const rightEl = document.getElementById("rightWallGuide");
-        const btnLabel = document.getElementById("sideSwapBtnLabel");
-
-        const windowHtml = `
-          <svg class="w-4 h-4 mb-1.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
-          <span class="font-black text-xs sm:text-sm leading-tight text-center">窓<br>側</span>
-        `;
-        const hallwayHtml = `
-          <svg class="w-4 h-4 mb-1.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 20V4a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v16"/><circle cx="10" cy="12" r="1"/></svg>
-          <span class="font-black text-xs sm:text-sm leading-tight text-center">廊<br>下<br>側</span>
-        `;
-
-        if (state.windowSide === "right") {
-          leftEl.className = "w-7 sm:w-10 rounded-2xl flex flex-col items-center justify-center py-4 px-1 border transition-colors select-none shrink-0 bg-amber-50/95 border-amber-200 text-amber-800";
-          leftEl.innerHTML = hallwayHtml;
-
-          rightEl.className = "w-7 sm:w-10 rounded-2xl flex flex-col items-center justify-center py-4 px-1 border transition-colors select-none shrink-0 bg-sky-50/95 border-sky-200 text-sky-800";
-          rightEl.innerHTML = windowHtml;
-
-          btnLabel.textContent = "廊下 ◀｜▶ 窓（入替）";
-        } else {
-          leftEl.className = "w-7 sm:w-10 rounded-2xl flex flex-col items-center justify-center py-4 px-1 border transition-colors select-none shrink-0 bg-sky-50/95 border-sky-200 text-sky-800";
-          leftEl.innerHTML = windowHtml;
-
-          rightEl.className = "w-7 sm:w-10 rounded-2xl flex flex-col items-center justify-center py-4 px-1 border transition-colors select-none shrink-0 bg-amber-50/95 border-amber-200 text-amber-800";
-          rightEl.innerHTML = hallwayHtml;
-
-          btnLabel.textContent = "窓 ◀｜▶ 廊下（入替）";
-        }
+        const onRight = state.windowSide === "right";
+        document.getElementById("leftWallGuide").textContent = onRight ? "廊下側" : "窓側";
+        document.getElementById("rightWallGuide").textContent = onRight ? "窓側" : "廊下側";
+        document.getElementById("sideSwapBtnLabel").textContent = onRight ? "窓は右側" : "窓は左側";
       }
 
       /* =========================================================
@@ -1128,91 +930,85 @@
          8. メイン教室グリッドとUIのレンダリング
       ========================================================= */
       function updateStatusHeader() {
-        const activeCount = getActiveSeatsList().length;
-        const studentCount = state.students.length;
+        const seats = getActiveSeatsList().length;
+        const students = state.students.length;
+        const phase = seats < students ? "short" : state.isShuffling ? "drawing" : state.hasResult ? "done" : "ready";
         const badge = document.getElementById("statusBadge");
-        const rosterCountBtn = document.getElementById("rosterCountBtn");
-
-        rosterCountBtn.textContent = studentCount;
-
-        if (studentCount > activeCount) {
-          badge.className = "text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-200 border border-rose-300/40";
-          badge.textContent = `⚠️ 座席不足（${studentCount}名 / ${activeCount}席）`;
-        } else {
-          badge.className = "text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30";
-          badge.textContent = state.hasResult
-            ? `✨ 席替え完了！（${studentCount}名 / ${activeCount}席）`
-            : `準備OK（${studentCount}名 / ${activeCount}席）`;
+        badge.dataset.phase = phase;
+        badge.textContent = {short:"座席が足りません", drawing:"抽選中", done:"席替え完了", ready:"準備中"}[phase];
+        document.getElementById("seatCount").textContent = students + "人 ／ " + seats + "席";
+        document.getElementById("planSize").textContent = state.cols + "列 × " + state.rows + "行";
+        document.getElementById("rosterCountBtn").textContent = students;
+        document.getElementById("btnStartText").textContent = state.isShuffling ? "抽選中…" : state.hasResult ? "もう一度席替え" : "席替えを始める";
+        document.getElementById("guideBannerText").textContent = {
+          short:"使う机を増やすか、名簿の人数を確認してください。",
+          drawing:"新しい席に名札を配っています。",
+          done:"席を選んで入れ替えたり、座席表を印刷したりできます。",
+          ready:"使わない机は、押して空けておけます。"
+        }[phase];
+        document.getElementById("postActionBar").classList.toggle("hidden", !state.hasResult || state.isShuffling);
+        document.getElementById("btnResetSeats").hidden = !state.hasResult;
+        for (const id of ["btnStart", "btnRoster", "selectRows", "selectCols", "selectReveal"]) {
+          document.getElementById(id).disabled = state.isShuffling;
         }
       }
 
-      function renderClassroom(shufflingKeys = new Set(), revealedKeys = new Set()) {
+      function paintSeat(card, pending, reveal) {
+        const {key, row, col} = card.dataset;
+        const position = (Number(row) + 1) + "行" + (Number(col) + 1) + "列";
+        const off = state.disabledSeats.has(key);
+        const student = state.assignments[key];
+        card.disabled = state.isShuffling;
+        card.classList.toggle("disabled-seat", off);
+        card.classList.toggle("desk-swap-selected", state.swapMode && state.selectedSwapSeat === key);
+        card.classList.toggle("revealing", reveal);
+        let description;
+        if (off) {
+          card.innerHTML = '<span class="seat-coordinate">空席</span>';
+          description = "使わない席";
+        } else if (pending) {
+          card.innerHTML = '<span class="pending-slip"></span>';
+          description = "抽選中";
+        } else if (student) {
+          card.innerHTML = '<span class="name-slip"><small>' + student.number + '</small><strong>' + escapeHtml(student.name) + '</strong></span>';
+          description = student.number + "番 " + student.name;
+        } else if (state.hasResult || state.isShuffling) {
+          card.innerHTML = '<span class="vacancy">空き</span>';
+          description = "割り当てなし";
+        } else {
+          card.innerHTML = '<span class="seat-coordinate">' + (Number(row) + 1) + '–' + (Number(col) + 1) + '</span>';
+          description = "使用席";
+        }
+        card.setAttribute("aria-label", position + "、" + description);
+      }
+
+      function renderClassroom(pending = new Set(), reveal = new Set()) {
         renderWallGuides();
-
         const grid = document.getElementById("classroomGrid");
-        grid.style.gridTemplateColumns = `repeat(${state.cols}, minmax(0, 1fr))`;
-        grid.innerHTML = "";
-
-        for (let r = 0; r < state.rows; r++) {
-          for (let c = 0; c < state.cols; c++) {
-            const key = seatKey(r, c);
-            const isDisabled = state.disabledSeats.has(key);
-            const student = state.assignments[key];
-            const isShufflingThis = shufflingKeys.has(key);
-            const isRevealedThis = revealedKeys.has(key);
-            const isSwapSelected = state.swapMode && state.selectedSwapSeat === key;
-
-            const card = document.createElement("button");
-            card.type = "button";
-            card.dataset.row = r;
-            card.dataset.col = c;
-            card.dataset.key = key;
-
-            let classes = "rounded-xl p-2 sm:p-3 min-h-[72px] sm:min-h-[90px] flex flex-col items-center justify-center text-center select-none cursor-pointer ";
-
-            if (isDisabled) {
-              classes += "desk-disabled";
-              card.innerHTML = `
-                <span class="text-[10px] sm:text-xs font-bold opacity-60">${r + 1}-${c + 1}</span>
-                <span class="text-xs sm:text-sm font-bold mt-0.5">空席</span>
-              `;
-            } else {
-              classes += "school-desk ";
-              if (isShufflingThis) classes += "desk-shuffling ";
-              if (isRevealedThis) classes += "desk-revealed ";
-              if (isSwapSelected) classes += "desk-swap-selected ";
-
-              if (student) {
-                card.innerHTML = `
-                  <div class="w-full flex items-center justify-between text-[10px] sm:text-xs mb-1 px-0.5">
-                    <span class="px-1.5 py-0.2 rounded-md font-black bg-amber-900/15 text-amber-950">${student.number}</span>
-                    <span class="text-amber-950/45 font-bold">${r + 1}-${c + 1}</span>
-                  </div>
-                  <div class="font-black text-sm sm:text-base md:text-lg text-slate-900 leading-tight tracking-tight break-keep">
-                    ${escapeHtml(student.name)}
-                  </div>
-                `;
-              } else {
-                card.innerHTML = `
-                  <span class="text-[11px] sm:text-xs font-bold text-amber-950/60">${r + 1}行 ${c + 1}列</span>
-                  <span class="text-xs sm:text-sm font-extrabold text-amber-950/80 mt-1">使用席</span>
-                `;
-              }
+        const floor = document.querySelector(".floor");
+        floor.style.setProperty("--cols", state.cols);
+        floor.style.setProperty("--rows", state.rows);
+        const shape = state.rows + "-" + state.cols;
+        if (grid.dataset.shape !== shape) {
+          grid.replaceChildren();
+          grid.dataset.shape = shape;
+          for (let r = 0; r < state.rows; r++) {
+            for (let c = 0; c < state.cols; c++) {
+              const card = document.createElement("button");
+              card.type = "button";
+              card.className = "seat";
+              card.dataset.row = r;
+              card.dataset.col = c;
+              card.dataset.key = seatKey(r, c);
+              card.style.setProperty("--delay", (r + c) * 22 + "ms");
+              card.addEventListener("click", () => handleSeatClick(r, c));
+              grid.appendChild(card);
             }
-
-            card.className = classes;
-            card.addEventListener("click", () => handleSeatClick(r, c));
-            grid.appendChild(card);
           }
         }
-
-        const postBar = document.getElementById("postActionBar");
-        if (state.hasResult && !state.isShuffling) {
-          postBar.classList.remove("hidden");
-        } else {
-          postBar.classList.add("hidden");
+        for (const card of grid.children) {
+          paintSeat(card, pending.has(card.dataset.key), reveal.has(card.dataset.key));
         }
-
         updateStatusHeader();
       }
 
@@ -1276,12 +1072,12 @@
         const hint = document.getElementById("swapHintText");
 
         if (state.swapMode) {
-          btn.className = "px-3.5 py-2 rounded-xl bg-rose-600 text-white border border-rose-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow transition cursor-pointer";
+          btn.setAttribute("aria-pressed", String(state.swapMode));
           label.textContent = "入れ替えをキャンセル";
           hint.textContent = "※ 入れ替えたい1つ目の机をクリックしてください";
           hint.classList.remove("hidden");
         } else {
-          btn.className = "px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer";
+          btn.setAttribute("aria-pressed", String(state.swapMode));
           label.textContent = "手動で席を入れ替え";
           hint.classList.add("hidden");
           state.selectedSwapSeat = null;
@@ -1291,133 +1087,49 @@
       /* =========================================================
          10. 席替えシャッフル実行＆お祝い演出
       ========================================================= */
-      function startSeatingShuffle() {
+      async function startSeatingShuffle() {
         if (state.isShuffling) return;
-
-        const activeSeats = getActiveSeatsList();
-        if (state.students.length === 0) {
-          showToast("生徒名簿に生徒が登録されていません", "error");
+        const seats = getActiveSeatsList();
+        if (!state.students.length || state.students.length > seats.length) {
+          showToast("名簿の人数に合わせて、使う机を増やしてください。", "error");
           return;
         }
-        if (state.students.length > activeSeats.length) {
-          showToast(`座席が足りません！（生徒${state.students.length}名 ＞ 使用席${activeSeats.length}席）`, "error");
-          return;
-        }
-
+        const plan = generateSeatingPlan();
+        const cards = Array.from(document.querySelectorAll("#classroomGrid .seat"))
+          .filter(card => !state.disabledSeats.has(card.dataset.key));
         state.isShuffling = true;
+        state.hasResult = false;
         state.swapMode = false;
         state.selectedSwapSeat = null;
         updateSwapModeUI();
-
-        const btnStart = document.getElementById("btnStart");
-        const btnStartText = document.getElementById("btnStartText");
-        btnStart.disabled = true;
-        btnStart.classList.add("opacity-70", "cursor-not-allowed");
-        btnStartText.textContent = "シャッフル中...";
-
-        const finalPlan = generateSeatingPlan();
-        const activeKeysSet = new Set(activeSeats.map(s => s.key));
-
-        if (state.revealMode === "sequential") {
-          const revealOrder = shuffleArray(activeSeats.map(s => s.key));
-          const lockedKeys = new Set();
-          let stepCount = 0;
-
-          const interval = setInterval(() => {
-            stepCount++;
-            const tempAssign = {};
-            const randomPool = shuffleArray(state.students);
-            let poolIdx = 0;
-
-            activeSeats.forEach(seat => {
-              if (lockedKeys.has(seat.key)) {
-                if (finalPlan[seat.key]) tempAssign[seat.key] = finalPlan[seat.key];
-              } else {
-                if (poolIdx < randomPool.length) {
-                  tempAssign[seat.key] = randomPool[poolIdx++];
-                }
-              }
-            });
-
-            state.assignments = tempAssign;
-
-            if (stepCount > 8 && stepCount % 2 === 0 && lockedKeys.size < revealOrder.length) {
-              const nextKey = revealOrder[lockedKeys.size];
-              lockedKeys.add(nextKey);
-              if (finalPlan[nextKey]) {
-                state.assignments[nextKey] = finalPlan[nextKey];
-              } else {
-                delete state.assignments[nextKey];
-              }
-              SoundFX.playPop(lockedKeys.size);
-              const shufflingNow = new Set([...activeKeysSet].filter(k => !lockedKeys.has(k)));
-              renderClassroom(shufflingNow, new Set([nextKey]));
-            } else {
-              SoundFX.playTick(220 + (stepCount % 5) * 20);
-              const shufflingNow = new Set([...activeKeysSet].filter(k => !lockedKeys.has(k)));
-              renderClassroom(shufflingNow, new Set());
-            }
-
-            if (lockedKeys.size >= revealOrder.length) {
-              clearInterval(interval);
-              finishShuffle(finalPlan, activeKeysSet);
-            }
-          }, 85);
-
-        } else {
-          let tick = 0;
-          const totalTicks = 26;
-
-          function runStep() {
-            tick++;
-            const tempAssign = {};
-            const shuffledSeats = shuffleArray(activeSeats);
-            const shuffledStudents = shuffleArray(state.students);
-            shuffledStudents.forEach((stu, i) => {
-              if (shuffledSeats[i]) tempAssign[shuffledSeats[i].key] = stu;
-            });
-
-            state.assignments = tempAssign;
-            SoundFX.playTick(200 + tick * 8);
-            renderClassroom(activeKeysSet, new Set());
-
-            if (tick < totalTicks) {
-              const delay = tick < 18 ? 65 : 65 + (tick - 17) * 28;
-              setTimeout(runStep, delay);
-            } else {
-              finishShuffle(finalPlan, activeKeysSet);
-            }
+        state.assignments = {};
+        renderClassroom(new Set(seats.map(seat => seat.key)));
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+        if (!reducedMotion.matches) {
+          SoundFX.playTick(320);
+          await pause(450);
+        }
+        state.assignments = plan;
+        if (state.revealMode === "sequential" && !reducedMotion.matches) {
+          for (const [index, card] of shuffleArray(cards).entries()) {
+            if (reducedMotion.matches) break;
+            paintSeat(card, false, true);
+            SoundFX.playPop(index);
+            await pause(125);
           }
-
-          runStep();
+        } else if (!reducedMotion.matches) {
+          for (const card of cards) paintSeat(card, false, true);
+          await pause(380);
         }
-      }
-
-      function finishShuffle(finalPlan, revealedSet) {
-        state.assignments = finalPlan;
-        state.isShuffling = false;
         state.hasResult = true;
-
-        const btnStart = document.getElementById("btnStart");
-        const btnStartText = document.getElementById("btnStartText");
-        btnStart.disabled = false;
-        btnStart.classList.remove("opacity-70", "cursor-not-allowed");
-        btnStartText.textContent = "もう一度席替え！";
-
-        document.getElementById("guideBannerText").textContent =
-          "🎉 新しい座席が決定しました！微調整したい場合は下の「手動で席を入れ替え」を使えます。";
-
-        renderClassroom(new Set(), revealedSet);
-        SoundFX.playFanfare();
-        if (typeof confetti === "function") {
-          confetti({
-            particleCount: 80,
-            spread: 70,
-            origin: { y: 0.6 },
-            colors: ["#10b981", "#f59e0b", "#38bdf8", "#fb7185", "#a78bfa"]
-          });
+        state.isShuffling = false;
+        for (const card of document.querySelectorAll("#classroomGrid .seat")) {
+          card.disabled = false;
+          if (card.querySelector(".pending-slip")) paintSeat(card, false, false);
         }
-        showToast("新しい座席が決定しました！", "success");
+        updateStatusHeader();
+        SoundFX.playFanfare();
       }
 
       /* =========================================================
@@ -1464,7 +1176,7 @@
           tbody.innerHTML = `
             <tr>
               <td colspan="3" class="py-8 text-center text-slate-400 text-sm">
-                生徒が登録されていません。「＋ 生徒を追加」または「一括入力補助」から追加してください。
+                生徒が登録されていません。「生徒を追加」または「一括入力補助」から追加してください。
               </td>
             </tr>
           `;
@@ -1987,11 +1699,59 @@
       /* =========================================================
          15. モーダル開閉＆各種ボタンイベント登録
       ========================================================= */
+      const presentButton = document.getElementById("btnPresent");
+      const startButton = document.getElementById("btnStart");
+      const standardActions = startButton.parentElement;
+      let previousScroll = 0;
+
+      function setPresentation(active) {
+        if (document.body.classList.contains("presenting") === active) return;
+        if (active) previousScroll = window.scrollY;
+        document.body.classList.toggle("presenting", active);
+        presentButton.setAttribute("aria-pressed", String(active));
+        presentButton.querySelector("span").textContent = active ? "元に戻す" : "大きく表示";
+        if (active) {
+          presentButton.before(startButton);
+        } else {
+          standardActions.prepend(startButton);
+          window.scrollTo(0, previousScroll);
+        }
+        presentButton.focus({preventScroll:true});
+      }
+
+      function leavePresentation() {
+        setPresentation(false);
+        if (document.fullscreenElement === document.body) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      presentButton.addEventListener("click", () => {
+        if (document.body.classList.contains("presenting")) {
+          leavePresentation();
+          return;
+        }
+        setPresentation(true);
+        // Embedded browsers can still use the enlarged layout when fullscreen is unavailable.
+        if (document.fullscreenEnabled && !document.fullscreenElement) {
+          document.body.requestFullscreen().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement) setPresentation(false);
+      });
+
+      let modalOpener = null;
       function openModal(id) {
         const el = document.getElementById(id);
         if (el) {
+          if (document.querySelector('[role="dialog"]:not(.hidden)')) return;
+          modalOpener = document.activeElement;
           el.classList.remove("hidden");
           el.classList.add("flex");
+          document.querySelector("main").inert = true;
+          document.querySelector("header").inert = true;
+          el.querySelector("button").focus();
         }
       }
 
@@ -2000,8 +1760,17 @@
         if (el) {
           el.classList.add("hidden");
           el.classList.remove("flex");
+          document.querySelector("main").inert = false;
+          document.querySelector("header").inert = false;
+          modalOpener?.focus();
         }
       }
+      document.addEventListener("keydown", event => {
+        const dialog = document.querySelector('[role="dialog"]:not(.hidden)');
+        if (event.key !== "Escape") return;
+        if (dialog) closeModal(dialog.id);
+        else if (document.body.classList.contains("presenting")) leavePresentation();
+      });
 
       document.querySelectorAll(".close-modal").forEach(btn => {
         btn.addEventListener("click", () => closeModal(btn.dataset.target));
@@ -2013,6 +1782,8 @@
         state.cols = Number(e.target.value);
         state.assignments = {};
         state.hasResult = false;
+        state.swapMode = false;
+        updateSwapModeUI();
         cleanupInvalidFixedSeats();
         renderClassroom();
       });
@@ -2022,6 +1793,8 @@
         state.rows = Number(e.target.value);
         state.assignments = {};
         state.hasResult = false;
+        state.swapMode = false;
+        updateSwapModeUI();
         cleanupInvalidFixedSeats();
         renderClassroom();
       });
@@ -2038,13 +1811,15 @@
           topArea.classList.add("flex");
           bottomArea.classList.add("hidden");
           bottomArea.classList.remove("flex");
-          label.textContent = "教卓：上（前）";
+          topArea.appendChild(document.getElementById("teacherBoard"));
+          label.textContent = "教卓は上";
         } else {
           topArea.classList.add("hidden");
           topArea.classList.remove("flex");
           bottomArea.classList.remove("hidden");
           bottomArea.classList.add("flex");
-          label.textContent = "教卓：下（後）";
+          bottomArea.appendChild(document.getElementById("teacherBoard"));
+          label.textContent = "教卓は下";
         }
       });
 
@@ -2070,7 +1845,8 @@
         state.soundEnabled = !state.soundEnabled;
         document.getElementById("iconSoundOn").classList.toggle("hidden", !state.soundEnabled);
         document.getElementById("iconSoundOff").classList.toggle("hidden", state.soundEnabled);
-        document.getElementById("soundLabel").textContent = state.soundEnabled ? "効果音ON" : "効果音OFF";
+        document.getElementById("soundLabel").textContent = state.soundEnabled ? "効果音あり" : "効果音なし";
+        document.getElementById("btnSound").setAttribute("aria-pressed", String(state.soundEnabled));
         if (state.soundEnabled) SoundFX.playPop(2);
       });
 
@@ -2082,9 +1858,6 @@
         state.swapMode = false;
         state.selectedSwapSeat = null;
         updateSwapModeUI();
-        document.getElementById("btnStartText").textContent = "席替えスタート！";
-        document.getElementById("guideBannerText").textContent =
-          "💡 待機中に机をクリックすると「使用席」と「空席」を切り替えられます。準備ができたら「席替えスタート！」を押そう！";
         renderClassroom();
         showToast("座席配置をクリアしました");
       });
@@ -2194,6 +1967,8 @@
         state.students = cleaned;
         state.assignments = {};
         state.hasResult = false;
+        state.swapMode = false;
+        updateSwapModeUI();
         cleanupInvalidFixedSeats();
         closeModal("modalRoster");
         renderClassroom();
@@ -2240,6 +2015,11 @@
 
       // 初期描画
       window.addEventListener("DOMContentLoaded", () => {
+        const date = new Date();
+        document.getElementById("sheetDate").textContent = new Intl.DateTimeFormat("ja-JP", {
+          year:"numeric", month:"long", day:"numeric", weekday:"short"
+        }).format(date);
+        document.getElementById("layoutSettings").open = !window.matchMedia("(max-width:850px)").matches;
         renderClassroom();
       });
     })();
